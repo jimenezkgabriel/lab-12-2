@@ -1,0 +1,8 @@
+1. Why was it important to re-format the data from the Useless Facts API before sending it to your own client? What are the benefits of an API providing a clean, minimal response?
+> The api returned JSON data with a lot of extra stuff that would probably didn't need, only wanted the fun fact itself which is the text. So we returned response.data.text. The lab specified to return the data as an object with the key "fact" and the value as the data.text so I returned it as such. JSON({ 'fact': text }) ( i destructured text in a line above)
+
+2. In the catch block, why is it better to send a generic error message to the client instead of the actual error object from axios?
+> I'm guessing security purposes, don't want to let potential bad actors to learn what exactly went wrong with the server, just tell them a network error has occurred. I'm guessing in a dev environment we would have all sorts of detailed error messages.
+
+3. How might you modify this application to get a fact in a different language if the external API supported it (e.g., with a query parameter like ?language=de)?
+> The rotue doesn't need modifying, keeping it as 'api/fun-fact' but you add a new variable maybe called languageQuery and set it like req.query.language. From axios.get(), you interpolate languageQuery at the end of the API URL. From the client's URL, modify /api/fun-fact to append the query selector as /api/fun-fact?lanaguage=de then the routing will take in the incoming query from the request object. 
